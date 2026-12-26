@@ -1,0 +1,8 @@
+_tc="$(cygpath -m "$HOME")/.rustup/toolchains/stable-x86_64-pc-windows-gnu/lib/rustlib/x86_64-pc-windows-gnu/bin"
+export PATH="$HOME/.cargo/bin:$PATH"
+export RUST_LLD="$_tc/rust-lld.exe"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$(cygpath -m "${TEMP:-/tmp}")/apptime-target}"
+mkdir -p "$CARGO_TARGET_DIR/tools"
+[ -x "$CARGO_TARGET_DIR/tools/dlltool.exe" ] || rustc -O --edition 2021 tools/dlltool.rs -o "$CARGO_TARGET_DIR/tools/dlltool.exe"
+_home="$(cygpath -w "$HOME")"
+export RUSTFLAGS="-C dlltool=$CARGO_TARGET_DIR/tools/dlltool.exe --remap-path-prefix=$_home\\.cargo\\registry\\src=deps --remap-path-prefix=$_home=home --remap-path-prefix=$(cygpath -w "$PWD")=apptime"

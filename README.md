@@ -7,3 +7,11 @@ Download `AppTime.exe` from [Releases](https://github.com/accessT0ken/apptime/re
 If Windows says "unknown publisher", click More info > Run anyway.
 
 Your stats stay on your PC, in `%APPDATA%\AppTime`.
+
+## Build
+
+Needs [Rust](https://rustup.rs) with the `x86_64-pc-windows-gnu` toolchain and Git Bash.
+
+```
+./build.sh
+```
