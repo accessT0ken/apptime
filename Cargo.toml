@@ -1,6 +1,6 @@
 [package]
 name = "apptime"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "Shows which apps you use the most"
 
@@ -24,6 +24,9 @@ features = [
   "Win32_System_Registry", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell",
   "Win32_UI_WindowsAndMessaging", "Win32_Security",
 ]
+
+[patch.crates-io]
+winit = { path = "vendor/winit" }
 
 [profile.release]
 opt-level = "s"

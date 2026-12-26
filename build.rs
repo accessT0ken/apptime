@@ -53,8 +53,9 @@ fn version() -> Vec<u8> {
     let s = |k: &str, t: &str| block(k, 1, t.encode_utf16().count() as u16 + 1, &u16s(t), &[]);
     let ver = std::env::var("CARGO_PKG_VERSION").unwrap();
     let table = block("040904b0", 1, 0, &[], &[
-        s("FileDescription", "AppTime"), s("ProductName", "AppTime"),
-        s("FileVersion", &ver), s("ProductVersion", &ver), s("OriginalFilename", "apptime.exe"),
+        s("CompanyName", "accessT0ken"), s("FileDescription", "AppTime"), s("ProductName", "AppTime"),
+        s("InternalName", "AppTime"), s("LegalCopyright", "accessT0ken 2026"),
+        s("FileVersion", &ver), s("ProductVersion", &ver), s("OriginalFilename", "AppTime.exe"),
     ]);
     let n: Vec<u32> = ver.split('.').map(|p| p.parse().unwrap()).collect();
     let mut fixed = Vec::new();
